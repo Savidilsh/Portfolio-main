@@ -1,167 +1,122 @@
-import React, { useRef, useEffect } from "react";
-import { words } from "../constants";
-import Button from "../components/Button";
-import HeroExperience from "../components/HeroModels/HeroExperience";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import AnimatedCounter from "../components/AnimatedCounter";
+import React from "react";
+import { personalInfo } from "../constants";
+import { DownloadIcon, ChevronRightIcon } from "../components/Icons";
 
 const Hero = () => {
-  const sectionRef = useRef(null);
-  const buttonsRef = useRef([]);
-
-  useGSAP(() => {
-    // Only run animations when section is in viewport
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Text animations
-            gsap.fromTo(
-              ".hero-text h1",
-              { y: 50, opacity: 0, willChange: "transform, opacity" },
-              { 
-                y: 0, 
-                opacity: 1, 
-                stagger: 0.2, 
-                duration: 0.8, // Slightly reduced duration for smoother performance
-                ease: "power2.inOut" 
-              }
-            );
-            gsap.fromTo(
-              ".hero-description",
-              { y: 50, opacity: 0, willChange: "transform, opacity" },
-              { 
-                y: 0, 
-                opacity: 1, 
-                duration: 0.8, 
-                ease: "power2.inOut", 
-                delay: 0.3 // Slightly reduced delay
-              }
-            );
-
-            // Button animations
-            gsap.from(buttonsRef.current, {
-              y: 30,
-              opacity: 0,
-              duration: 0.6, // Slightly reduced duration
-              stagger: 0.15,
-              delay: 0.5, // Slightly reduced delay
-              ease: "back.out(1.7)",
-              willChange: "transform, opacity"
-            });
-
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "100px", // Trigger earlier for smoother start
-        threshold: 0.2 // Start when 20% of section is visible
-      }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    // Fallback to ensure visibility if animations don't run
-    const ensureVisibility = () => {
-      gsap.set(".hero-text h1", { y: 0, opacity: 1 });
-      gsap.set(".hero-description", { y: 0, opacity: 1 });
-      gsap.set(buttonsRef.current, { y: 0, opacity: 1 });
-    };
-    const timeoutId = setTimeout(ensureVisibility, 500);
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-      clearTimeout(timeoutId);
-    };
-  }, []);
-
-  // Function to add buttons to ref array
-  const addToButtonsRef = (el) => {
-    if (el && !buttonsRef.current.includes(el)) {
-      buttonsRef.current.push(el);
-    }
-  };
-
   return (
-    <section id="hero" className="relative overflow-hidden" ref={sectionRef}>
-      <div className="max-w-8xl w-full md:px-10 px-5">
-        <link rel="preload" href="/images/bg.png" as="image" />
-        <div className="absolute top-0 left-0 z-10">
-          <img src="/images/bg.png" alt="background" loading="lazy" />
-        </div>
-        <div className="hero-layout">
-          <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
-            <div className="flex flex-col gap-7">
-              <div className="hero-text">
-                <h1 className="md:text-4xl text-2xl bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-                  Hi, I'm
-                </h1>
-                <h1 className="md:text-8xl text-7xl">Supun Prabodha</h1>
-                <h1>
-                  <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-                    a{" "}
-                  </span>
-                  <span className="slide">
-                    <span className="wrapper">
-                      {words.map((word) => (
-                        <span
-                          key={word.text}
-                          className="flex items-center md:gap-3 gap-1 pb-2"
-                        >
-                          <div className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600">
-                            <img
-                              src={word.imgPath}
-                              alt={word.text}
-                              className="w-4/5 h-4/5 object-contain invert"
-                              loading="lazy"
-                            />
-                          </div>
-                          <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent font-bold">
-                            {word.text}
-                          </span>
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                </h1>
-              </div>
-              <p className="hero-description text-white-50 md:text-xl relative z-10 pointer-events-none md:max-w-lg">
-                Hi, I'm Supun Prabodha, a Full Stack Developer with a passion for turning ideas into reality. With over a year of experience in crafting scalable web and mobile applications, I excel in both front-end and back-end development. Skilled in technologies like MERN Stack, Java and modern frameworks, I create seamless user experiences and robust solutions that deliver results.
-              </p>
-              <div className="flex gap-4 relative md:z-auto z-20">
-                <div ref={addToButtonsRef}>
-                  <Button
-                    text="See my Work"
-                    id="work"
-                    className="md:w-80 md:h-16 w-60 h-12 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-                  />
-                </div>
-                <div ref={addToButtonsRef}>
-                  <Button
-                    text="Download CV"
-                    href="/cv.pdf"
-                    download
-                    className="md:w-80 md:h-16 w-60 h-12 bg-gradient-to-r from-purple-500 to-blue-600 hover:from-purple-600 hover:to-blue-700"
-                  />
-                </div>
-              </div>
+    <section
+      id="hero"
+      className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
+    >
+      {/* Background Ambient Glows */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-teal-500/15 via-cyan-500/10 to-indigo-500/5 blur-[120px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-10 right-10 w-72 h-72 bg-amber-500/5 blur-[90px] rounded-full pointer-events-none -z-10" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
+          {/* Avatar Profile Image */}
+          <div className="relative mb-6 group">
+            <div className="size-24 sm:size-28 md:size-32 rounded-full p-1 bg-gradient-to-tr from-teal-400 via-cyan-400 to-indigo-500 shadow-xl shadow-teal-500/20 group-hover:scale-105 transition-transform duration-300">
+              <img
+                src={personalInfo.avatar}
+                alt={personalInfo.name}
+                className="size-full rounded-full object-cover"
+              />
             </div>
-          </header>
-          <figure>
-            <div className="hero-3d-layout">
-              <HeroExperience />
+            <div className="absolute bottom-1 right-1 p-1.5 rounded-full theme-bg border-2 border-teal-400">
+              <span className="block size-2.5 rounded-full bg-teal-400 animate-pulse"></span>
             </div>
-          </figure>
+          </div>
+
+          {/* Status Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-surface shadow-sm mb-6 hover:border-teal-500/40 transition-colors">
+            <span className="text-xs font-semibold theme-text-body">
+              Open to Research & Engineering Opportunities
+            </span>
+          </div>
+
+          {/* Main Title */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight theme-text-heading leading-[1.1] mb-6">
+            Hi, I'm{" "}
+            <span className="bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              {personalInfo.name}
+            </span>
+          </h1>
+
+          {/* Subtitle / Role */}
+          <p className="text-lg sm:text-xl md:text-2xl font-semibold theme-text-body mb-6 max-w-3xl">
+            {personalInfo.title} at{" "}
+            <span className="theme-accent-text font-bold">
+              {personalInfo.university}
+            </span>
+          </p>
+
+          {/* Impact Statement */}
+          <p className="text-sm sm:text-base md:text-lg theme-text-muted max-w-2xl leading-relaxed mb-10">
+            Specializing in{" "}
+            <strong className="theme-text-heading font-bold">
+              Computer Vision
+            </strong>
+            ,{" "}
+            <strong className="theme-text-heading font-bold">
+              Vision-Language Models (VLMs)
+            </strong>
+            , and{" "}
+            <strong className="theme-text-heading font-bold">
+              Autonomous Robotics
+            </strong>
+            . Research Assistant at MBZUAI working on multimodal perception architectures.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-14">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-md shadow-teal-500/20 hover:scale-[1.02]"
+            >
+              <span>Explore Projects</span>
+              <ChevronRightIcon className="size-4" />
+            </a>
+
+            <a
+              href="#competitions"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full theme-surface theme-text-heading font-semibold text-sm hover:border-amber-500/40 transition-all hover:scale-[1.02]"
+            >
+              <span>Competition Wins</span>
+              <span className="text-amber-500">🏆</span>
+            </a>
+
+            <a
+              href={personalInfo.cvPath}
+              download={personalInfo.cvFileName}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full theme-subtle theme-accent-text font-semibold text-sm border theme-border transition-all hover:scale-[1.02]"
+            >
+              <DownloadIcon className="size-4" />
+              <span>Download CV</span>
+            </a>
+          </div>
+
+          {/* Quick Metrics / Stats Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl pt-4">
+            {personalInfo.stats.map((stat, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl theme-card flex flex-col items-center justify-center text-center group"
+              >
+                <div className="text-2xl sm:text-3xl font-extrabold theme-text-heading tracking-tight group-hover:theme-accent-text transition-colors">
+                  {stat.value}
+                </div>
+                <div className="text-xs font-bold theme-accent-text mt-1">
+                  {stat.label}
+                </div>
+                <div className="text-[11px] theme-text-muted mt-0.5">
+                  {stat.detail}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <AnimatedCounter />
     </section>
   );
 };
