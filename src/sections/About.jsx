@@ -99,7 +99,7 @@ const About = () => {
                 University of Moratuwa · Top Academic Tier
               </h3>
               <p className="text-xs sm:text-sm theme-text-muted leading-relaxed">
-                Maintaining a Cumulative GPA of 3.86/4.00 with Dean's List honors for consecutive semesters while serving as the elected Batch Representative (Sem 4–7).
+                Maintaining a Cumulative GPA of 3.84/4.00 with Dean's List honors across Semesters 1, 2, 3, and 6 while serving as Batch Representative (Sem 4–7) and E-Club HR Pillar Head (Term 2026/27).
               </p>
             </div>
             <div className="flex flex-col sm:flex-row md:flex-col gap-2 justify-center items-center md:items-end">

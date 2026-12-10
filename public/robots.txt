@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://savidilsh.github.io/Portfolio-main/sitemap.xml

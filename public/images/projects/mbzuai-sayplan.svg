@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b111d"/>
+      <stop offset="100%" stop-color="#0f1b2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <text x="400" y="58" fill="#f8fafc" font-family="Inter, sans-serif" font-size="21" font-weight="800" text-anchor="middle">MBZUAI · SayPlan &amp; 3D Scene Graphs</text>
+  <text x="400" y="84" fill="#5eead4" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">RealMan Wheeled Mobile Manipulator · ROS Noetic · Hydra + Mosaic3D</text>
+
+  <!-- 3D Scene Graph Network (Left) -->
+  <rect x="55" y="125" width="330" height="270" rx="18" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="220" y="156" fill="#5eead4" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">AUTOMATED 3D SCENE GRAPH</text>
+  <!-- Graph edges -->
+  <g stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="2">
+    <line x1="220" y1="195" x2="135" y2="265"/>
+    <line x1="220" y1="195" x2="305" y2="265"/>
+    <line x1="135" y1="265" x2="105" y2="345"/>
+    <line x1="135" y1="265" x2="180" y2="345"/>
+    <line x1="305" y1="265" x2="260" y2="345"/>
+    <line x1="305" y1="265" x2="335" y2="345"/>
+  </g>
+  <!-- Graph nodes -->
+  <circle cx="220" cy="195" r="18" fill="#134e4a" stroke="#5eead4" stroke-width="2"/>
+  <text x="220" y="199" fill="#f8fafc" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Floor</text>
+  <circle cx="135" cy="265" r="16" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="135" y="269" fill="#f8fafc" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Room A</text>
+  <circle cx="305" cy="265" r="16" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="305" y="269" fill="#f8fafc" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Room B</text>
+  <circle cx="105" cy="345" r="13" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="180" cy="345" r="13" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="260" cy="345" r="13" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="335" cy="345" r="13" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+
+  <!-- Pipeline Stack (Right) -->
+  <rect x="415" y="125" width="330" height="270" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="580" y="156" fill="#38bdf8" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">EMBODIED PERCEPTION &amp; CONTROL</text>
+  <rect x="440" y="176" width="280" height="42" rx="10" fill="#1e293b"/>
+  <text x="580" y="201" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">STT / TTS + Grounded LLM Prompts</text>
+  <rect x="440" y="232" width="280" height="42" rx="10" fill="#1e293b"/>
+  <text x="580" y="257" fill="#5eead4" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Mosaic3D + Grounding DINO + SAM</text>
+  <rect x="440" y="288" width="280" height="42" rx="10" fill="#1e293b"/>
+  <text x="580" y="313" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">SkylandX 3D Point Clouds · CloudCompare</text>
+  <text x="580" y="366" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">RealMan Mobile Manipulator · ROS Noetic</text>
+
+  <rect x="190" y="422" width="420" height="40" rx="20" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="400" y="447" fill="#5eead4" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">Abu Dhabi, UAE · Supervised by Prof. Ian Reid</text>
+</svg>

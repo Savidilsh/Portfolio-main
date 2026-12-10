@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b111d"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="250" r="240" fill="url(#glow)"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <!-- Input Expression Box -->
+  <rect x="45" y="185" width="175" height="130" rx="16" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="132" y="220" fill="#5eead4" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">TEXT + IMAGE</text>
+  <rect x="65" y="236" width="135" height="24" rx="6" fill="#1e293b"/>
+  <text x="132" y="252" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle">"the red mug"</text>
+  <text x="132" y="292" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">RefCOCO · 3,811 samples</text>
+
+  <!-- Arrow 1 -->
+  <path d="M225 250 H280" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <polygon points="280,244 292,250 280,256" fill="#2dd4bf"/>
+
+  <!-- Stage 1: Florence-2 Grounding -->
+  <rect x="295" y="155" width="195" height="190" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="392" y="188" fill="#38bdf8" font-family="Inter, sans-serif" font-size="13" font-weight="800" text-anchor="middle">1. FLORENCE-2</text>
+  <text x="392" y="206" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Language-Guided Grounding</text>
+  <rect x="330" y="224" width="124" height="82" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="355" y="242" width="54" height="46" rx="4" fill="#0ea5e9" fill-opacity="0.2" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="392" y="328" fill="#5eead4" font-family="monospace" font-size="11" text-anchor="middle">BBox [x1, y1, x2, y2]</text>
+
+  <!-- Arrow 2 -->
+  <path d="M495 250 H548" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <polygon points="548,244 560,250 548,256" fill="#2dd4bf"/>
+
+  <!-- Stage 2: MobileSAM Segmentation -->
+  <rect x="562" y="155" width="195" height="190" rx="18" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.8" stroke-width="2"/>
+  <text x="659" y="188" fill="#2dd4bf" font-family="Inter, sans-serif" font-size="13" font-weight="800" text-anchor="middle">2. MOBILESAM</text>
+  <text x="659" y="206" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Pixel-Level Mask</text>
+  <rect x="597" y="224" width="124" height="82" rx="10" fill="#134e4a" fill-opacity="0.45" stroke="#2dd4bf" stroke-width="1.5"/>
+  <path d="M625 276 C625 245, 680 240, 686 266 C690 282, 668 292, 642 290 Z" fill="#2dd4bf" fill-opacity="0.55" stroke="#5eead4" stroke-width="2"/>
+  <text x="659" y="328" fill="#5eead4" font-family="monospace" font-size="11" text-anchor="middle">73.64% mIoU · 2.2 GB</text>
+
+  <!-- Header & Footer Metrics -->
+  <text x="400" y="68" fill="#f8fafc" font-family="Inter, sans-serif" font-size="22" font-weight="800" text-anchor="middle">VespaSeg: Ground-then-Segment Pipeline</text>
+  <text x="400" y="96" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">Resource-Aware Referring Expression Segmentation · arXiv 2026</text>
+  <rect x="210" y="405" width="380" height="44" rx="22" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="400" y="432" fill="#5eead4" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">84.60% Prec@0.5  |  22.8 QPS  |  RTX 6000 Ada</text>
+</svg>

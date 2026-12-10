@@ -53,7 +53,7 @@ const Hero = () => {
 
           {/* Impact Statement */}
           <p className="text-sm sm:text-base md:text-lg theme-text-muted max-w-2xl leading-relaxed mb-10">
-            Specializing in{" "}
+            Undergraduate researcher specialising in{" "}
             <strong className="theme-text-heading font-bold">
               Computer Vision
             </strong>
@@ -63,26 +63,33 @@ const Hero = () => {
             </strong>
             , and{" "}
             <strong className="theme-text-heading font-bold">
-              Autonomous Robotics
+              Embodied AI
             </strong>
-            . Research Assistant at MBZUAI working on multimodal perception architectures.
+            . Former Research Assistant at MBZUAI (Prof. Ian Reid) &amp; first-author of VespaSeg.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-14">
             <a
-              href="#projects"
+              href="#publications"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-md shadow-teal-500/20 hover:scale-[1.02]"
             >
-              <span>Explore Projects</span>
+              <span>Publications &amp; Research</span>
               <ChevronRightIcon className="size-4" />
+            </a>
+
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full theme-surface theme-text-heading font-semibold text-sm hover:border-teal-500/40 transition-all hover:scale-[1.02]"
+            >
+              <span>Engineering Projects</span>
             </a>
 
             <a
               href="#competitions"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full theme-surface theme-text-heading font-semibold text-sm hover:border-amber-500/40 transition-all hover:scale-[1.02]"
             >
-              <span>Competition Wins</span>
+              <span>Awards</span>
               <span className="text-amber-500">🏆</span>
             </a>
 
